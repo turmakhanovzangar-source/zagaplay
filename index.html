@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAGAFOX | 150 Сұрақтық Интерактивті Куиз (Микробиология)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060b14;
+      --bg-gradient: radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.14), transparent 40%),
+                     radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14), transparent 40%),
+                     linear-gradient(135deg, #060b14 0%, #0b1324 100%);
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(56, 189, 248, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #67e8f9;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(6, 11, 20, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #041019;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: var(--cyan);
+    }
+
+    .btn-hint {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(6, 182, 212, 0.2));
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-hint:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.3);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-hint:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-success:hover {
+      background: rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    .alert {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .alert-info {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #bae6fd;
+    }
+
+    .login-box {
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 34px;
+      text-align: center;
+    }
+
+    .group-scores-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .group-card-mini {
+      background: rgba(6, 11, 20, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .group-card-mini .g-name {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .group-card-mini .g-pts {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #34d399;
+      margin-top: 4px;
+    }
+
+    .login-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .hud-bar {
+      width: 100%;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #041019;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      background: rgba(6, 11, 20, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill span.val {
+      color: #38bdf8;
+    }
+
+    .hud-pill.score-pill span.val {
+      color: #34d399;
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-card {
+      padding: 30px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.14);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      color: #f8fafc;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.12);
+      transform: translateX(4px);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: var(--emerald) !important;
+      color: #ecfdf5 !important;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald);
+      color: #041019;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: var(--danger) !important;
+      color: #fef2f2 !important;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.22;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .quiz-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-panel {
+      padding: 28px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      margin-bottom: 22px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .upload-zone {
+      background: rgba(6, 11, 20, 0.55);
+      border: 1px dashed rgba(6, 182, 212, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .file-label:hover {
+      background: rgba(6, 182, 212, 0.26);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(6, 11, 20, 0.55);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .status-approved {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .status-rejected {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .result-box {
+      padding: 34px;
+      text-align: center;
+    }
+
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-item {
+      background: rgba(6, 11, 20, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-item .label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-item .value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 6px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+    }
+
+    @media (max-width: 640px) {
+      .login-box, .quiz-card, .admin-panel, .result-box {
+        padding: 20px;
+      }
+      .hud-bar {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ==================== 1. БАСТЫ БЕТ (ОҚУШЫ КІРУІ) ==================== -->
+    <section id="view-login" class="glass-card login-box">
+      <div class="badge-pill">⚡ ZAGAFOX • 150 Сұрақтық Куиз</div>
+      <h1>МИКРОБИОЛОГИЯ КУИЗІ</h1>
+      <p class="subtitle">150 сұрақ ішінде дайын тұр. Аты-жөніңізді жазып, тобыңызды таңдаңыз да бірден бастаңыз.</p>
+
+      <div class="group-scores-preview">
+        <div class="group-card-mini">
+          <div class="g-name">Топ: Хт-25-5к1</div>
+          <div class="g-pts" id="login-score-g1">0 ұпай</div>
+        </div>
+        <div class="group-card-mini">
+          <div class="g-name">Топ: Хт-25-5к2</div>
+          <div class="g-pts" id="login-score-g2">0 ұпай</div>
+        </div>
+      </div>
+
+      <div id="login-alert" class="alert alert-error hidden"></div>
+
+      <div id="bank-status-banner" class="alert alert-info">
+        <span>ℹ️ Сұрақтар қоры тексерілуде...</span>
+      </div>
+
+      <form id="student-login-form">
+        <div class="form-group">
+          <label for="student-name">Оқушының аты-жөні *</label>
+          <input type="text" id="student-name" placeholder="Мысалы: Асқаров Әлихан" required autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="student-group">Оқу тобы *</label>
+          <select id="student-group" required>
+            <option value="Хт-25-5к1">Хт-25-5к1</option>
+            <option value="Хт-25-5к2">Хт-25-5к2</option>
+          </select>
+        </div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary">🚀 Куизді бастау (150 сұрақ)</button>
+          <button type="button" id="open-admin-modal-btn" class="btn btn-secondary">🔐 Мұғалім (Админ) кіруі</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 2. КУИЗ ОЙЫН БЕТІ ==================== -->
+    <section id="view-quiz" class="hidden">
+      <header class="glass-card hud-bar">
+        <div class="hud-user">
+          <div class="avatar-circle" id="hud-avatar">О</div>
+          <div>
+            <div style="font-weight: 700; font-size: 0.96rem;" id="hud-name">Оқушы</div>
+            <div style="font-size: 0.8rem; color: var(--cyan); font-weight: 600;" id="hud-group">Хт-25-5к1</div>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-pill">📋 Сұрақ: <span class="val" id="hud-progress">1 / 150</span></div>
+          <div class="hud-pill score-pill">💎 Ұпай: <span class="val" id="hud-score">0</span></div>
+          <div class="hud-pill">⏱️ Уақыт: <span class="val" id="hud-timer">00:00</span></div>
+        </div>
+
+        <div class="hud-controls">
+          <button type="button" id="toggle-sound-btn" class="btn btn-secondary btn-sm">🔊 Дыбыс</button>
+          <button type="button" id="quit-quiz-btn" class="btn btn-danger btn-sm">🚪 Шығу</button>
+        </div>
+      </header>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="quiz-progress-bar"></div>
+      </div>
+
+      <main class="glass-card quiz-card">
+        <div class="question-header">
+          <span class="q-badge" id="q-number-badge">Сұрақ #1</span>
+          <button type="button" id="hint-btn" class="btn btn-hint btn-sm">
+            🔬 Ғылыми кеңес (-30 ұпай • 2 қатені жою)
+          </button>
+        </div>
+
+        <div class="question-text" id="question-text">Сұрақ мәтіні...</div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="quiz-footer">
+          <span style="font-size: 0.85rem; color: var(--text-muted);" id="feedback-text">
+            Дұрыс жауап: +100 ұпай
+          </span>
+          <button type="button" id="next-question-btn" class="btn btn-primary hidden">
+            Келесі сұрақ ➡️
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 3. ҚОРЫТЫНДЫ БЕТ ==================== -->
+    <section id="view-results" class="glass-card result-box hidden">
+      <div class="badge-pill">🏆 Тест аяқталды!</div>
+      <h1 id="res-student-title">Жарайсың!</h1>
+      <p class="subtitle">Сіздің нәтижеңіз сақталды және мұғалімнің растауына жіберілді.</p>
+
+      <div class="stats-cards">
+        <div class="stat-item">
+          <div class="label">Жиналған ұпай</div>
+          <div class="value" id="res-score">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="label">Дұрыс жауаптар</div>
+          <div class="value" id="res-correct">0 / 150</div>
+        </div>
+        <div class="stat-item">
+          <div class="label">Пайыздық көрсеткіш</div>
+          <div class="value" id="res-percent">0%</div>
+        </div>
+        <div class="stat-item">
+          <div class="label">Жұмсалған уақыт</div>
+          <div class="value" id="res-time">00:00</div>
+        </div>
+      </div>
+
+      <h3 style="margin: 22px 0 12px; font-size: 1.05rem; color: #cbd5e1;">📊 Топтардың расталған ортақ ұпайы</h3>
+      <div class="group-scores-preview" style="max-width: 560px; margin: 0 auto 26px;">
+        <div class="group-card-mini">
+          <div class="g-name">Хт-25-5к1</div>
+          <div class="g-pts" id="res-group1-total">0 ұпай</div>
+        </div>
+        <div class="group-card-mini">
+          <div class="g-name">Хт-25-5к2</div>
+          <div class="g-pts" id="res-group2-total">0 ұпай</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 12px; font-size: 1.05rem; color: #cbd5e1; text-align: left;">🥇 Үздік нәтижелер (ТОП-10)</h3>
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Аты-жөні</th>
+              <th>Тобы</th>
+              <th>Дұрыс</th>
+              <th>Ұпай</th>
+              <th>Күйі</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+
+      <button type="button" id="back-home-btn" class="btn btn-primary">🏠 Басты бетке оралу</button>
+    </section>
+
+    <!-- ==================== 4. МҰҒАЛІМ / АДМИН ПАНЕЛІ ==================== -->
+    <section id="view-admin" class="glass-card admin-panel hidden">
+      <div class="admin-header">
+        <div>
+          <div class="badge-pill">🛠️ Мұғалім / Админ панелі</div>
+          <h1 style="font-size: 1.65rem;">Тест базасы және Нәтижелер</h1>
+        </div>
+        <button type="button" id="admin-logout-btn" class="btn btn-secondary">⬅️ Басты бетке шығу</button>
+      </div>
+
+      <div class="admin-grid">
+        <div class="upload-zone">
+          <h3 style="margin-bottom: 8px; color: #38bdf8;">📥 150 сұрақтық тест жүктеу / жаңарту</h3>
+          <p class="subtitle" style="margin-bottom: 14px; font-size: 0.88rem;">
+            <strong>Қатаң ереже:</strong> Жүйе тек <strong>ДӘЛ 150 сұрақ</strong> қабылдайды. Әр сұрақтың <strong>БІРІНШІ нұсқасы (А)</strong> әрқашан <strong>ДҰРЫС ЖАУАП</strong> болып сақталады.
+          </p>
+
+          <div id="admin-msg" class="alert hidden"></div>
+
+          <div class="admin-toolbar">
+            <label class="file-label" for="txt-file-input">
+              📄 .txt файл жүктеу
+            </label>
+            <input type="file" id="txt-file-input" accept=".txt" class="hidden" />
+
+            <button type="button" id="restore-default-150-btn" class="btn btn-secondary btn-sm">
+              ♻️ Дайын 150 сұрақты қайта жүктеу
+            </button>
+
+            <button type="button" id="fill-sample-btn" class="btn btn-secondary btn-sm">
+              ✨ Үлгі 150 сұрақ толтыру
+            </button>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <textarea id="questions-textarea" rows="9" placeholder="Дәл 150 сұрақ..."></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <span id="live-count-indicator" style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">
+              Анықталған сұрақ саны: 0 / 150
+            </span>
+            <button type="button" id="save-questions-btn" class="btn btn-primary">
+              💾 150 сұрақты сақтау және бекіту
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 12px; color: #34d399;">🏆 Топтардың расталған ортақ ұпайы</h3>
+          <div class="group-scores-preview" style="margin: 0;">
+            <div class="group-card-mini">
+              <div class="g-name">Топ: Хт-25-5к1</div>
+              <div class="g-pts" id="admin-score-g1">0 ұпай</div>
+            </div>
+            <div class="group-card-mini">
+              <div class="g-name">Топ: Хт-25-5к2</div>
+              <div class="g-pts" id="admin-score-g2">0 ұпай</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 style="color: #f8fafc;">📋 Оқушылардың нәтижелері</h3>
+            <button type="button" id="clear-results-btn" class="btn btn-danger btn-sm">Барлық нәтижені өшіру</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Аты-жөні</th>
+                  <th>Тобы</th>
+                  <th>Дұрыс / 150</th>
+                  <th>Ұпай</th>
+                  <th>Уақыт</th>
+                  <th>Мәртебесі</th>
+                  <th>Әрекеттер</th>
+                </tr>
+              </thead>
+              <tbody id="admin-results-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== АДМИН ҚҰПИЯ СӨЗ МОДАЛЫ ==================== -->
+  <div id="admin-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-card">
+      <h3 style="margin-bottom: 8px; color: #38bdf8;">🔐 Мұғалім панеліне кіру</h3>
+      <p class="subtitle" style="margin-bottom: 16px; font-size: 0.88rem;">Жалғастыру үшін админ құпия сөзін енгізіңіз.</p>
+
+      <div id="modal-error" class="alert alert-error hidden">Құпия сөз қате!</div>
+
+      <form id="admin-password-form">
+        <div class="form-group">
+          <label for="admin-pass-input">Құпия сөз</label>
+          <input type="password" id="admin-pass-input" placeholder="••••" required />
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" id="close-modal-btn" class="btn btn-secondary">Болдырмау</button>
+          <button type="submit" class="btn btn-primary">Кіру</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_150_QUESTIONS = [{"question": "Микробиология ғылымы нені зерттейді?", "options": ["Микроорганизмдерді, олардың құрылысы мен тіршілік әрекетін", "Өсімдіктердің өсуін", "Тау жыныстарын", "Адамның дене құрылысын"], "correctAnswerText": "Микроорганизмдерді, олардың құрылысы мен тіршілік әрекетін"}, {"question": "Микробиология ғылымының негізін қалаушылардың бірі кім?", "options": ["Луи Пастер", "Чарльз Дарвин", "Карл Линней", "Грегор Мендель"], "correctAnswerText": "Луи Пастер"}, {"question": "Микроорганизмдерге қандай ағзалар жатады?", "options": ["Бактериялар, микроскопиялық саңырауқұлақтар, қарапайымдылар", "Құстар мен сүтқоректілер", "Бауырымен жорғалаушылар", "Ірі теңіз жануарлары"], "correctAnswerText": "Бактериялар, микроскопиялық саңырауқұлақтар, қарапайымдылар"}, {"question": "Микроорганизмдерді зерттейтін негізгі құрал қандай?", "options": ["Микроскоп", "Телескоп", "Барометр", "Гигрометр"], "correctAnswerText": "Микроскоп"}, {"question": "Микроорганизмдердің негізгі тіршілік ету ортасы қандай?", "options": ["Су, топырақ, ауа және тірі ағзалар", "Тек ғарыш кеңістігі", "Тек құрғақ құм", "Тек тау жыныстары"], "correctAnswerText": "Су, топырақ, ауа және тірі ағзалар"}, {"question": "Микроорганизмдердің табиғаттағы негізгі рөлі қандай?", "options": ["Органикалық заттарды ыдыратып, зат айналымына қатысу", "Күн сәулесін өндіру", "Атмосферадағы оттегіні толық жою", "Жердің магнит өрісін өзгерту"], "correctAnswerText": "Органикалық заттарды ыдыратып, зат айналымына қатысу"}, {"question": "Микробиологияның медицина саласындағы маңызы қандай?", "options": ["Жұқпалы аурулардың қоздырғыштарын анықтау және алдын алу", "Жер бедерін зерттеу", "Металдарды балқыту", "Ғарыш аппараттарын құрастыру"], "correctAnswerText": "Жұқпалы аурулардың қоздырғыштарын анықтау және алдын алу"}, {"question": "Микроорганизмдердің мөлшері қандай өлшем бірлікпен өлшенеді?", "options": ["Микрометр", "Километр", "Тонна", "Литр"], "correctAnswerText": "Микрометр"}, {"question": "Бактериялар қай ағзалар тобына жатады?", "options": ["Прокариоттар", "Эукариоттар", "Жоғары сатыдағы өсімдіктер", "Омыртқалылар"], "correctAnswerText": "Прокариоттар"}, {"question": "Микроорганизмдердің көбеюінің негізгі жолы қандай?", "options": ["Екіге бөліну", "Тұқым арқылы көбею", "Тозаңдану", "Ұрықтану"], "correctAnswerText": "Екіге бөліну"}, {"question": "Бактериялардың шар тәрізді пішіні қалай аталады?", "options": ["Кокктар", "Бациллалар", "Вибриондар", "Гифалар"], "correctAnswerText": "Кокктар"}, {"question": "Таяқша тәрізді бактериялар қалай аталады?", "options": ["Бациллалар", "Кокктар", "Вибриондар", "Диплококктар"], "correctAnswerText": "Бациллалар"}, {"question": "Үтір тәрізді иілген бактериялар қалай аталады?", "options": ["Вибриондар", "Кокктар", "Стафилококктар", "Стрептококктар"], "correctAnswerText": "Вибриондар"}, {"question": "Спираль тәрізді бактериялар қалай аталады?", "options": ["Спириллалар", "Кокктар", "Диплококктар", "Тетракокктар"], "correctAnswerText": "Спириллалар"}, {"question": "Екі-екіден орналасқан кокктар қалай аталады?", "options": ["Диплококктар", "Стафилококктар", "Сарциналар", "Тетракокктар"], "correctAnswerText": "Диплококктар"}, {"question": "Тізбек тәрізді орналасқан кокктар қалай аталады?", "options": ["Стрептококктар", "Стафилококктар", "Сарциналар", "Тетракокктар"], "correctAnswerText": "Стрептококктар"}, {"question": "Жүзім шоғыры тәрізді орналасқан кокктар қалай аталады?", "options": ["Стафилококктар", "Стрептококктар", "Бациллалар", "Спириллалар"], "correctAnswerText": "Стафилококктар"}, {"question": "Төрт-төрттен орналасқан кокктар қалай аталады?", "options": ["Тетракокктар", "Диплококктар", "Стрептококктар", "Вибриондар"], "correctAnswerText": "Тетракокктар"}, {"question": "Бактерия жасушасының негізгі пішінін анықтайтын құрылым қандай?", "options": ["Жасуша қабырғасы", "Ядрошық", "Митохондрия", "Гольджи аппараты"], "correctAnswerText": "Жасуша қабырғасы"}, {"question": "Бактериялардың қозғалуына қатысатын құрылым қандай?", "options": ["Талшықтар", "Рибосомалар", "Плазмалық мембрана", "Нуклеоид"], "correctAnswerText": "Талшықтар"}, {"question": "Бактериялардың сыртқы қорғаныш қабаты қалай аталады?", "options": ["Капсула", "Ядро", "Хлоропласт", "Лизосома"], "correctAnswerText": "Капсула"}, {"question": "Бактериялардың тұқым қуалайтын ақпараты орналасатын аймақ қалай аталады?", "options": ["Нуклеоид", "Ядрошық", "Митохондрия", "Эндоплазмалық тор"], "correctAnswerText": "Нуклеоид"}, {"question": "Бактерия жасушасында ақуыз синтезі қай жерде жүреді?", "options": ["Рибосомаларда", "Капсулада", "Талшықта", "Спорада"], "correctAnswerText": "Рибосомаларда"}, {"question": "Кейбір бактериялар қолайсыз жағдайда қандай құрылым түзеді?", "options": ["Эндоспора", "Хлоропласт", "Вакуоль", "Митохондрия"], "correctAnswerText": "Эндоспора"}, {"question": "Бактериялардың жасуша қабырғасының негізгі құрамдас бөлігі қандай?", "options": ["Пептидогликан", "Крахмал", "Гликоген", "Хитин"], "correctAnswerText": "Пептидогликан"}, {"question": "Бактериялардың өсуіне қажетті негізгі факторлардың бірі қандай?", "options": ["Қоректік заттар", "Тек жарық", "Магнит өрісі", "Радиация"], "correctAnswerText": "Қоректік заттар"}, {"question": "Бактериялардың өсуі үшін қолайлы температура қалай аталады?", "options": ["Оптималды температура", "Минималды қысым", "Атмосфералық қысым", "Осмостық қысым"], "correctAnswerText": "Оптималды температура"}, {"question": "Оттегіні қажет ететін микроорганизмдер қалай аталады?", "options": ["Облигатты аэробтар", "Облигатты анаэробтар", "Микроаэрофилдер", "Ацидофилдер"], "correctAnswerText": "Облигатты аэробтар"}, {"question": "Оттегісіз ортада тіршілік ететін микроорганизмдер қалай аталады?", "options": ["Облигатты анаэробтар", "Облигатты аэробтар", "Галофилдер", "Термофилдер"], "correctAnswerText": "Облигатты анаэробтар"}, {"question": "Оттегі бар және жоқ ортада да тіршілік ете алатын бактериялар қалай аталады?", "options": ["Факультативті анаэробтар", "Облигатты аэробтар", "Термофилдер", "Психрофилдер"], "correctAnswerText": "Факультативті анаэробтар"}, {"question": "Микроорганизмдерді өсіруге арналған арнайы орта қалай аталады?", "options": ["Қоректік орта", "Дистилденген су", "Органикалық еріткіш", "Тұзды ерітінді"], "correctAnswerText": "Қоректік орта"}, {"question": "Қатты қоректік ортаны дайындауда жиі қолданылатын зат қандай?", "options": ["Агар-агар", "Глюкоза", "Натрий хлориді", "Күкірт қышқылы"], "correctAnswerText": "Агар-агар"}, {"question": "Микроорганизмдерді өсіруге арналған ыдыс қалай аталады?", "options": ["Петри табақшасы", "Өлшеуіш цилиндр", "Колба-құйғыш", "Пипетка"], "correctAnswerText": "Петри табақшасы"}, {"question": "Бактериялардың қоректік ортада түзген шоғырлары қалай аталады?", "options": ["Колониялар", "Ұлпалар", "Споралар", "Хромосомалар"], "correctAnswerText": "Колониялар"}, {"question": "Микроорганизмдердің өсу қарқынына әсер ететін фактор қандай?", "options": ["Температура", "Дыбыс жиілігі", "Жел бағыты", "Атмосфераның түсі"], "correctAnswerText": "Температура"}, {"question": "Микроорганизмдердің көбеюі нәтижесінде олардың санының артуы қалай аталады?", "options": ["Популяцияның өсуі", "Фотосинтез", "Тозаңдану", "Минералдану"], "correctAnswerText": "Популяцияның өсуі"}, {"question": "Бактериялардың өсу қисығы неше негізгі кезеңнен тұрады?", "options": ["Төрт", "Екі", "Бес", "Алты"], "correctAnswerText": "Төрт"}, {"question": "Бактериялардың жаңа ортаға бейімделу кезеңі қалай аталады?", "options": ["Лаг-фаза", "Логарифмдік фаза", "Өлу фазасы", "Спора түзу фазасы"], "correctAnswerText": "Лаг-фаза"}, {"question": "Бактериялар санының қарқынды арту кезеңі қалай аталады?", "options": ["Логарифмдік фаза", "Лаг-фаза", "Өлу фазасы", "Тыныштық фазасы"], "correctAnswerText": "Логарифмдік фаза"}, {"question": "Бактериялар санының өсуі мен өлуі шамамен тең болатын кезең қалай аталады?", "options": ["Стационарлық фаза", "Лаг-фаза", "Өлу фазасы", "Бейімделу фазасы"], "correctAnswerText": "Стационарлық фаза"}, {"question": "Микроорганизмдерді микроскоп арқылы зерттеу әдісі қалай аталады?", "options": ["Микроскопиялық әдіс", "Хроматографиялық әдіс", "Титрлеу әдісі", "Дистилдеу әдісі"], "correctAnswerText": "Микроскопиялық әдіс"}, {"question": "Бактерияларды бояуда кеңінен қолданылатын әдіс қандай?", "options": ["Грам әдісі", "Сокслет әдісі", "Фольгард әдісі", "Бертло әдісі"], "correctAnswerText": "Грам әдісі"}, {"question": "Грам әдісін ұсынған ғалым кім?", "options": ["Ханс Грам", "Луи Пастер", "Александр Флеминг", "Илья Мечников"], "correctAnswerText": "Ханс Грам"}, {"question": "Грам оң бактериялар қандай түске боялады?", "options": ["Күлгін түске", "Қызғылт түске", "Жасыл түске", "Қоңыр түске"], "correctAnswerText": "Күлгін түске"}, {"question": "Грам теріс бактериялар қандай түске боялады?", "options": ["Қызғылт немесе қызыл түске", "Күлгін түске", "Көк түске", "Сары түске"], "correctAnswerText": "Қызғылт немесе қызыл түске"}, {"question": "Микроорганизмдердің таза дақылын бөліп алу үшін не қолданылады?", "options": ["Қоректік ортаға себу әдісі", "Тек центрифугалау", "Қайнату", "Кептіру"], "correctAnswerText": "Қоректік ортаға себу әдісі"}, {"question": "Микроорганизмдерді стерильдеу дегеніміз не?", "options": ["Барлық тірі микроорганизмдер мен олардың спораларын жою", "Тек бактериялардың санын азайту", "Микроорганизмдерді бояу", "Микроорганизмдерді қоректендіру"], "correctAnswerText": "Барлық тірі микроорганизмдер мен олардың спораларын жою"}, {"question": "Автоклавта стерильдеу қандай факторға негізделген?", "options": ["Қысымдағы су буының әсеріне", "Тек ультракүлгін сәулеге", "Магнит өрісіне", "Дыбыс толқындарына"], "correctAnswerText": "Қысымдағы су буының әсеріне"}, {"question": "Микроорганизмдерді кептіру арқылы жою әдісі қалай аталады?", "options": ["Кептіру әдісі", "Бояу әдісі", "Микроскопия", "Гидролиз"], "correctAnswerText": "Кептіру әдісі"}, {"question": "Микроорганизмдердің санын анықтауда қандай әдіс қолданылады?", "options": ["Колонияларды санау әдісі", "Дистилдеу әдісі", "Титрлеу әдісі", "Экстракция әдісі"], "correctAnswerText": "Колонияларды санау әдісі"}, {"question": "Микроорганизмдердің қоректенуі дегеніміз не?", "options": ["Қоршаған ортадан қажетті қоректік заттарды қабылдау үдерісі", "Жасушаның бөлінуі", "Спораның түзілуі", "Жасушаның боялуы"], "correctAnswerText": "Қоршаған ортадан қажетті қоректік заттарды қабылдау үдерісі"}, {"question": "Микроорганизмдердің негізгі энергия көзі қандай?", "options": ["Органикалық және бейорганикалық қосылыстардың химиялық энергиясы", "Тек дыбыс энергиясы", "Магниттік энергия", "Жел энергиясы"], "correctAnswerText": "Органикалық және бейорганикалық қосылыстардың химиялық энергиясы"}, {"question": "Органикалық заттармен қоректенетін микроорганизмдер қалай аталады?", "options": ["Гетеротрофтар", "Автотрофтар", "Литотрофтар", "Хемолитотрофтар"], "correctAnswerText": "Гетеротрофтар"}, {"question": "Көмірқышқыл газын көміртек көзі ретінде пайдаланатын ағзалар қалай аталады?", "options": ["Автотрофтар", "Гетеротрофтар", "Паразиттер", "Симбионттар"], "correctAnswerText": "Автотрофтар"}, {"question": "Фотосинтез арқылы энергия алатын микроорганизмдер қалай аталады?", "options": ["Фототрофтар", "Хемотрофтар", "Сапрофиттер", "Паразиттер"], "correctAnswerText": "Фототрофтар"}, {"question": "Химиялық реакциялардан энергия алатын микроорганизмдер қалай аталады?", "options": ["Хемотрофтар", "Фототрофтар", "Симбионттар", "Паразиттер"], "correctAnswerText": "Хемотрофтар"}, {"question": "Микроорганизмдердің тіршілігі үшін азот қандай мақсатта қажет?", "options": ["Ақуыздар мен нуклеин қышқылдарын синтездеу үшін", "Тек суды ыдырату үшін", "Тек қозғалу үшін", "Тек жылу өндіру үшін"], "correctAnswerText": "Ақуыздар мен нуклеин қышқылдарын синтездеу үшін"}, {"question": "Микроорганизмдердің көміртек көзі ретінде жиі пайдаланатын заты қандай?", "options": ["Глюкоза", "Натрий хлориді", "Этил спирті", "Кальций карбонаты"], "correctAnswerText": "Глюкоза"}, {"question": "Ферменттер дегеніміз не?", "options": ["Биологиялық катализаторлар", "Минералды тұздар", "Жасуша қабырғасының бөліктері", "Бактериялық споралар"], "correctAnswerText": "Биологиялық катализаторлар"}, {"question": "Ферменттердің негізгі қызметі қандай?", "options": ["Биохимиялық реакцияларды жылдамдату", "Жасушаны механикалық қорғау", "Жасушаны бояу", "Суды жинақтау"], "correctAnswerText": "Биохимиялық реакцияларды жылдамдату"}, {"question": "Микроорганизмдердің тыныс алуы дегеніміз не?", "options": ["Энергия түзуге бағытталған тотығу-тотықсыздану реакциялары", "Жасушаның механикалық бөлінуі", "Жасушаның кебуі", "Спораның ыдырауы"], "correctAnswerText": "Энергия түзуге бағытталған тотығу-тотықсыздану реакциялары"}, {"question": "Аэробты тыныс алудың соңғы электрон қабылдаушысы қандай?", "options": ["Оттегі", "Азот", "Сутегі", "Метан"], "correctAnswerText": "Оттегі"}, {"question": "Анаэробты тыныс алу кезінде не қолданылады?", "options": ["Оттегіден басқа соңғы электрон қабылдаушылар", "Тек молекулалық оттегі", "Тек су", "Тек глюкоза"], "correctAnswerText": "Оттегіден басқа соңғы электрон қабылдаушылар"}, {"question": "Ашудың негізгі ерекшелігі қандай?", "options": ["Органикалық заттардың оттегісіз ыдырауы арқылы энергия түзілуі", "Тек оттегімен жүретін процесс", "Жасушаның бөлінбеуі", "Споралардың түзілуі"], "correctAnswerText": "Органикалық заттардың оттегісіз ыдырауы арқылы энергия түзілуі"}, {"question": "Сүт қышқылды ашу нәтижесінде қандай өнім түзіледі?", "options": ["Сүт қышқылы", "Этил ацетаты", "Оттегі", "Аммиак"], "correctAnswerText": "Сүт қышқылы"}, {"question": "Топырақ микрофлорасы дегеніміз не?", "options": ["Топырақта тіршілік ететін микроорганизмдер жиынтығы", "Топырақтағы минералдар жиынтығы", "Өсімдік тамырлары ғана", "Топырақтағы су мөлшері"], "correctAnswerText": "Топырақта тіршілік ететін микроорганизмдер жиынтығы"}, {"question": "Су микрофлорасы дегеніміз не?", "options": ["Суда тіршілік ететін микроорганизмдер жиынтығы", "Судағы минералды тұздар", "Су жануарлары ғана", "Судың температурасы"], "correctAnswerText": "Суда тіршілік ететін микроорганизмдер жиынтығы"}, {"question": "Ауадағы микроорганизмдер қалай таралады?", "options": ["Шаң-тозаң және аэрозоль бөлшектері арқылы", "Тек топырақ арқылы", "Тек жарық арқылы", "Тек температура арқылы"], "correctAnswerText": "Шаң-тозаң және аэрозоль бөлшектері арқылы"}, {"question": "Табиғаттағы азот айналымына қандай микроорганизмдер қатысады?", "options": ["Азотты бекітетін бактериялар", "Тек ашытқылар", "Тек зең саңырауқұлақтары", "Тек қарапайымдылар"], "correctAnswerText": "Азотты бекітетін бактериялар"}, {"question": "Азот фиксациясы дегеніміз не?", "options": ["Атмосфералық азотты өсімдіктер пайдалана алатын қосылыстарға айналдыру", "Азотты оттегіге айналдыру", "Азотты көміртекке айналдыру", "Азотты толық жою"], "correctAnswerText": "Атмосфералық азотты өсімдіктер пайдалана алатын қосылыстарға айналдыру"}, {"question": "Түйнек бактериялары қай өсімдіктермен симбиоз түзеді?", "options": ["Бұршақ тұқымдас өсімдіктермен", "Қылқанжапырақтылармен", "Балдырлармен", "Мүктермен"], "correctAnswerText": "Бұршақ тұқымдас өсімдіктермен"}, {"question": "Органикалық қалдықтарды ыдырататын микроорганизмдер қалай аталады?", "options": ["Сапрофиттер", "Паразиттер", "Автотрофтар", "Фототрофтар"], "correctAnswerText": "Сапрофиттер"}, {"question": "Микроорганизмдердің табиғаттағы зат айналымындағы рөлі қандай?", "options": ["Органикалық заттарды минералдандыру", "Тек оттегіні сіңіру", "Тек топырақты қыздыру", "Тек өсімдіктерді жою"], "correctAnswerText": "Органикалық заттарды минералдандыру"}, {"question": "Биологиялық тазарту дегеніміз не?", "options": ["Микроорганизмдер көмегімен ластаушы заттарды ыдырату", "Суды тек қайнату", "Ауаны салқындату", "Металдарды балқыту"], "correctAnswerText": "Микроорганизмдер көмегімен ластаушы заттарды ыдырату"}, {"question": "Биоремедиация дегеніміз не?", "options": ["Микроорганизмдер мен биологиялық жүйелер арқылы ластанған ортаны қалпына келтіру", "Топырақты тек механикалық қопсыту", "Ауаны қысу", "Минералдарды балқыту"], "correctAnswerText": "Микроорганизмдер мен биологиялық жүйелер арқылы ластанған ортаны қалпына келтіру"}, {"question": "Мұнаймен ластанған топырақты тазартуда қандай ағзалар қолданылады?", "options": ["Мұнай көмірсутектерін ыдырататын микроорганизмдер", "Тек вирустар", "Тек жануарлар", "Тек балдырлардың қабықшалары"], "correctAnswerText": "Мұнай көмірсутектерін ыдырататын микроорганизмдер"}, {"question": "Компосттау процесіне қандай ағзалар қатысады?", "options": ["Бактериялар мен саңырауқұлақтар", "Тек вирустар", "Тек өсімдік тұқымдары", "Тек балықтар"], "correctAnswerText": "Бактериялар мен саңырауқұлақтар"}, {"question": "Микроорганизмдердің қоршаған ортаға бейімделуі қалай аталады?", "options": ["Адаптация", "Фотосинтез", "Мутацияның толық тоқтауы", "Дистилдеу"], "correctAnswerText": "Адаптация"}, {"question": "Тұз концентрациясы жоғары ортада тіршілік ететін микроорганизмдер қалай аталады?", "options": ["Галофилдер", "Термофилдер", "Ацидофилдер", "Алкалифилдер"], "correctAnswerText": "Галофилдер"}, {"question": "Жоғары температурада тіршілік ететін микроорганизмдер қалай аталады?", "options": ["Термофилдер", "Психрофилдер", "Мезофилдер", "Криофилдер"], "correctAnswerText": "Термофилдер"}, {"question": "Патогенді микроорганизмдер дегеніміз не?", "options": ["Ауру тудыру қабілеті бар микроорганизмдер", "Тек пайдалы бактериялар", "Тек топырақ бактериялары", "Тек су балдырлары"], "correctAnswerText": "Ауру тудыру қабілеті бар микроорганизмдер"}, {"question": "Шартты-патогенді микроорганизмдер дегеніміз не?", "options": ["Белгілі жағдайларда ауру тудыруы мүмкін микроорганизмдер", "Ешқашан ауру тудырмайтын ағзалар", "Тек суда тіршілік ететін вирустар", "Тек пайдалы ашытқылар"], "correctAnswerText": "Белгілі жағдайларда ауру тудыруы мүмкін микроорганизмдер"}, {"question": "Инфекция дегеніміз не?", "options": ["Қоздырғыш микроорганизмнің ағзаға еніп, көбейіп, әсер етуі", "Ағзаның қалыпты өсуі", "Қанның ұюы", "Ас қорыту процесі"], "correctAnswerText": "Қоздырғыш микроорганизмнің ағзаға еніп, көбейіп, әсер етуі"}, {"question": "Жұқпалы аурулардың негізгі қоздырғыштарына не жатады?", "options": ["Бактериялар, вирустар, саңырауқұлақтар және қарапайымдылар", "Тек минералдар", "Тек гормондар", "Тек ферменттер"], "correctAnswerText": "Бактериялар, вирустар, саңырауқұлақтар және қарапайымдылар"}, {"question": "Ауру қоздырғышының ағзаға ену жолы қалай аталады?", "options": ["Инфекция қақпасы", "Қоректік орта", "Колония", "Нуклеоид"], "correctAnswerText": "Инфекция қақпасы"}, {"question": "Иммунитет дегеніміз не?", "options": ["Ағзаның жұқпалар мен бөгде заттарға қарсы қорғану қабілеті", "Ағзаның қоректену процесі", "Қан айналымы", "Ас қорыту"], "correctAnswerText": "Ағзаның жұқпалар мен бөгде заттарға қарсы қорғану қабілеті"}, {"question": "Туа біткен иммунитеттің ерекшелігі қандай?", "options": ["Ағзада туғаннан болатын қорғаныс жүйесі", "Тек вакцинадан кейін қалыптасады", "Тек ересек жаста қалыптасады", "Тек вирустарға қарсы бағытталады"], "correctAnswerText": "Ағзада туғаннан болатын қорғаныс жүйесі"}, {"question": "Жүре пайда болған иммунитет қалай қалыптасады?", "options": ["Антигенмен кездескеннен кейін", "Тек тұқым қуалау арқылы", "Тек тамақтану арқылы", "Тек дене жаттығулары арқылы"], "correctAnswerText": "Антигенмен кездескеннен кейін"}, {"question": "Антиденелер дегеніміз не?", "options": ["Антигендермен арнайы байланысатын иммуноглобулиндер", "Жасуша қабырғасының көмірсулары", "Вирустардың нуклеин қышқылдары", "Минералды тұздар"], "correctAnswerText": "Антигендермен арнайы байланысатын иммуноглобулиндер"}, {"question": "Антиген дегеніміз не?", "options": ["Иммундық жауап туындата алатын бөгде зат", "Тек дәрумен", "Жасушаның энергия көзі", "Тек фермент"], "correctAnswerText": "Иммундық жауап туындата алатын бөгде зат"}, {"question": "Вакцинацияның мақсаты қандай?", "options": ["Арнайы иммунитет қалыптастыру", "Ағзаның температурасын көтеру", "Қан қысымын арттыру", "Ас қорыту процесін баяулату"], "correctAnswerText": "Арнайы иммунитет қалыптастыру"}, {"question": "Антисептика дегеніміз не?", "options": ["Тірі ұлпалардағы микроорганизмдерді жою немесе олардың өсуін тежеу әдістері", "Қоректік ортаны дайындау", "Жасушаларды бояу", "Бактерияларды сұрыптау"], "correctAnswerText": "Тірі ұлпалардағы микроорганизмдерді жою немесе олардың өсуін тежеу әдістері"}, {"question": "Дезинфекция дегеніміз не?", "options": ["Қоршаған орта объектілеріндегі патогенді микроорганизмдерді жою", "Микроорганизмдерді көбейту", "Қоректік орта жасау", "Бактерияларды бояу"], "correctAnswerText": "Қоршаған орта объектілеріндегі патогенді микроорганизмдерді жою"}, {"question": "Антибиотиктер дегеніміз не?", "options": ["Бактериялардың өсуін тежейтін немесе оларды жоятын заттар", "Вирустардың көбеюін әрдайым толық тоқтататын заттар", "Минералды тыңайтқыштар", "Ас қорыту ферменттері"], "correctAnswerText": "Бактериялардың өсуін тежейтін немесе оларды жоятын заттар"}, {"question": "Антибиотикке төзімділік дегеніміз не?", "options": ["Бактериялардың антибиотик әсеріне қарамастан тірі қалу қабілеті", "Бактериялардың қоректік заттарды қабылдауы", "Вирустардың жойылуы", "Жасушалардың боялуы"], "correctAnswerText": "Бактериялардың антибиотик әсеріне қарамастан тірі қалу қабілеті"}, {"question": "Вирусология ғылымы нені зерттейді?", "options": ["Вирустарды, олардың құрылысы мен көбею ерекшеліктерін", "Тек бактерияларды", "Тек өсімдіктерді", "Тек жануарлардың мүшелерін"], "correctAnswerText": "Вирустарды, олардың құрылысы мен көбею ерекшеліктерін"}, {"question": "Вирустардың негізгі ерекшелігі қандай?", "options": ["Тек тірі жасуша ішінде көбейе алады", "Өздігінен қоректенеді", "Өздігінен тыныс алады", "Екіге бөліну арқылы көбейеді"], "correctAnswerText": "Тек тірі жасуша ішінде көбейе алады"}, {"question": "Вирустың генетикалық материалы қандай болуы мүмкін?", "options": ["ДНҚ немесе РНҚ", "Тек ақуыз", "Тек көмірсу", "Тек минерал"], "correctAnswerText": "ДНҚ немесе РНҚ"}, {"question": "Вирустың ақуызды қабықшасы қалай аталады?", "options": ["Капсид", "Капсула", "Рибосома", "Митохондрия"], "correctAnswerText": "Капсид"}, {"question": "Вирустың генетикалық материалы мен ақуыз қабықшасы бірігіп қалай аталады?", "options": ["Нуклеокапсид", "Нуклеоид", "Капсула", "Рибосома"], "correctAnswerText": "Нуклеокапсид"}, {"question": "Вирустардың көбеюі қандай үдеріс арқылы жүреді?", "options": ["Иесінің жасушасындағы молекулалық механизмдерді пайдалану арқылы", "Екіге бөліну арқылы", "Тұқым арқылы", "Спора түзу арқылы"], "correctAnswerText": "Иесінің жасушасындағы молекулалық механизмдерді пайдалану арқылы"}, {"question": "Бактериофагтар дегеніміз не?", "options": ["Бактерияларды зақымдайтын вирустар", "Өсімдіктерді зақымдайтын бактериялар", "Қарапайымдылар", "Балдырлар"], "correctAnswerText": "Бактерияларды зақымдайтын вирустар"}, {"question": "Вирустардың жасушаға жабысу кезеңі қалай аталады?", "options": ["Адсорбция", "Репликация", "Трансляция", "Мутация"], "correctAnswerText": "Адсорбция"}, {"question": "Вирустың генетикалық материалының көшірмеленуі қалай аталады?", "options": ["Репликация", "Адсорбция", "Ферментация", "Стерилизация"], "correctAnswerText": "Репликация"}, {"question": "Вирус бөлшектерінің жасушадан шығуы қалай аталады?", "options": ["Босап шығу", "Адсорбция", "Қоректену", "Споралану"], "correctAnswerText": "Босап шығу"}, {"question": "Вирустарды зерттеуде қандай құрал қолданылады?", "options": ["Электрондық микроскоп", "Қарапайым таразы", "Барометр", "Спектрограф қана"], "correctAnswerText": "Электрондық микроскоп"}, {"question": "Вирустардың жасушадан тыс күйдегі толық бөлшегі қалай аталады?", "options": ["Вирион", "Бактерия", "Колония", "Гифа"], "correctAnswerText": "Вирион"}, {"question": "Қабықшасы бар вирустардың сыртқы қабаты қалай аталады?", "options": ["Суперкапсид", "Нуклеоид", "Цитоплазма", "Жасуша қабырғасы"], "correctAnswerText": "Суперкапсид"}, {"question": "Вирустарға қарсы қолданылатын препараттар қалай аталады?", "options": ["Вирусқа қарсы препараттар", "Антибиотиктер", "Минералды тыңайтқыштар", "Ферменттер"], "correctAnswerText": "Вирусқа қарсы препараттар"}, {"question": "Вирустардың тұқым қуалайтын өзгерістері қалай аталады?", "options": ["Мутациялар", "Колониялар", "Гифалар", "Капсулалар"], "correctAnswerText": "Мутациялар"}, {"question": "Микробиологиялық зертханада жұмыс бастар алдында не істеу қажет?", "options": ["Қолды жуып, арнайы халат пен жеке қорғаныс құралдарын кию", "Қоректік ортаны ашық қалдыру", "Тамақ ішу", "Зертханалық құралдарды рұқсатсыз пайдалану"], "correctAnswerText": "Қолды жуып, арнайы халат пен жеке қорғаныс құралдарын кию"}, {"question": "Микробиологиялық ілмек не үшін қолданылады?", "options": ["Микроорганизмдерді қоректік ортаға себу үшін", "Ерітіндінің температурасын өлшеу үшін", "Қысымды анықтау үшін", "Массаны өлшеу үшін"], "correctAnswerText": "Микроорганизмдерді қоректік ортаға себу үшін"}, {"question": "Микроорганизмдерді қоректік ортаға енгізу процесі қалай аталады?", "options": ["Егу немесе себу", "Дистилдеу", "Экстракция", "Кристалдану"], "correctAnswerText": "Егу немесе себу"}, {"question": "Микроорганизмдердің таза дақылын алу үшін қандай әдіс қолданылады?", "options": ["Штрихтап себу әдісі", "Тек қыздыру", "Тек тұндыру", "Тек сүзу"], "correctAnswerText": "Штрихтап себу әдісі"}, {"question": "Петри табақшасындағы колонияларды санау не үшін қажет?", "options": ["Микроорганизмдер санын анықтау үшін", "Жасушаның түсін өзгерту үшін", "Ақуызды анықтау үшін", "Судың қаттылығын өлшеу үшін"], "correctAnswerText": "Микроорганизмдер санын анықтау үшін"}, {"question": "Микроорганизмдердің тірі жасушаларын санауда қандай көрсеткіш қолданылады?", "options": ["КТБ/мл (колония түзуші бірлік)", "Килограмм", "Паскаль", "Джоуль"], "correctAnswerText": "КТБ/мл (колония түзуші бірлік)"}, {"question": "Сұйық қоректік ортаның лайлануы нені білдіруі мүмкін?", "options": ["Микроорганизмдердің өсуін", "Ортада тек минералдардың болуын", "Температураның төмендеуін", "Қысымның жоғалуын"], "correctAnswerText": "Микроорганизмдердің өсуін"}, {"question": "Микроскоптың үлкейту қабілеті неге байланысты?", "options": ["Объектив пен окулярдың үлкейту көрсеткіштеріне", "Микроскоптың түсіне", "Үстелдің биіктігіне", "Жарық шамының сыртқы пішініне"], "correctAnswerText": "Объектив пен окулярдың үлкейту көрсеткіштеріне"}, {"question": "Иммерсиялық объективпен жұмыс істегенде қандай сұйықтық қолданылады?", "options": ["Иммерсиялық май", "Дистилденген су", "Натрий хлориді", "Сірке қышқылы"], "correctAnswerText": "Иммерсиялық май"}, {"question": "Микроскоптың окуляры қандай қызмет атқарады?", "options": ["Кескінді қосымша үлкейту", "Препаратты бояу", "Үлгіні қыздыру", "Жасушаны қоректендіру"], "correctAnswerText": "Кескінді қосымша үлкейту"}, {"question": "Микроскоптың объективі қандай қызмет атқарады?", "options": ["Зерттелетін нысанның үлкейтілген кескінін қалыптастыру", "Препаратты бекіту", "Температураны анықтау", "Бактерияларды жою"], "correctAnswerText": "Зерттелетін нысанның үлкейтілген кескінін қалыптастыру"}, {"question": "Жағындыны фиксациялау не үшін жүргізіледі?", "options": ["Микроорганизмдерді заттық әйнекке бекіту үшін", "Жасушаларды көбейту үшін", "Вирустарды өсіру үшін", "Судың құрамын өзгерту үшін"], "correctAnswerText": "Микроорганизмдерді заттық әйнекке бекіту үшін"}, {"question": "Бактерияларды бояудың негізгі мақсаты қандай?", "options": ["Олардың пішіні мен құрылымын жақсы көру", "Бактерияларды қоректендіру", "Бактерияларды қозғалтуды күшейту", "Қоректік ортаны стерильдеу"], "correctAnswerText": "Олардың пішіні мен құрылымын жақсы көру"}, {"question": "Спораларды анықтауға арналған бояу әдістері не үшін қолданылады?", "options": ["Бактериялардың спораларын анықтау үшін", "Тек вирустарды анықтау үшін", "Ақуыз мөлшерін анықтау үшін", "Қант мөлшерін анықтау үшін"], "correctAnswerText": "Бактериялардың спораларын анықтау үшін"}, {"question": "Капсуланы анықтаудың маңызы қандай?", "options": ["Бактериялардың қорғаныш құрылымын зерттеу", "Бактериялардың энергиясын өлшеу", "Қоректік ортаның рН-ын өзгерту", "Вирустарды көбейту"], "correctAnswerText": "Бактериялардың қорғаныш құрылымын зерттеу"}, {"question": "Микроорганизмдерді жіктеудің негізгі мақсаты қандай?", "options": ["Оларды ортақ белгілеріне қарай топтастыру", "Олардың түсін өзгерту", "Қоректік заттарды жою", "Жасушаны бұзу"], "correctAnswerText": "Оларды ортақ белгілеріне қарай топтастыру"}, {"question": "Бактерияларды жіктеуде қандай белгілер ескеріледі?", "options": ["Морфологиялық, физиологиялық және генетикалық белгілері", "Тек түсі", "Тек өлшемі", "Тек тіршілік ортасының температурасы"], "correctAnswerText": "Морфологиялық, физиологиялық және генетикалық белгілері"}, {"question": "Бактериялардың ғылыми атауы қандай жүйемен беріледі?", "options": ["Екі атаулы номенклатура жүйесімен", "Тек сандық жүйемен", "Тек жергілікті атаулармен", "Тек химиялық формуламен"], "correctAnswerText": "Екі атаулы номенклатура жүйесімен"}, {"question": "Екі атаулы номенклатурада бірінші сөз нені білдіреді?", "options": ["Туысын", "Түр ішіндегі штаммды", "Класты", "Қатарды"], "correctAnswerText": "Туысын"}, {"question": "Екі атаулы номенклатурада екінші сөз нені білдіреді?", "options": ["Түр атауын", "Туысын", "Класты", "Доменді"], "correctAnswerText": "Түр атауын"}, {"question": "Бактериялардың негізгі домені қалай аталады?", "options": ["Bacteria", "Plantae", "Fungi", "Protista"], "correctAnswerText": "Bacteria"}, {"question": "Археялар қандай ағзалар тобына жатады?", "options": ["Прокариотты микроорганизмдерге", "Көпжасушалы жануарларға", "Омыртқалыларға", "Құстарға"], "correctAnswerText": "Прокариотты микроорганизмдерге"}, {"question": "Саңырауқұлақтар жасушасының ерекшелігі қандай?", "options": ["Эукариотты жасушаға ие", "Ядросы мүлде болмайды", "Жасушалық құрылымы болмайды", "Тек ақуыздан тұрады"], "correctAnswerText": "Эукариотты жасушаға ие"}, {"question": "Ашытқылар қандай микроорганизмдер тобына жатады?", "options": ["Біржасушалы саңырауқұлақтарға", "Бактерияларға", "Археяларға", "Қарапайымдылардың барлығына"], "correctAnswerText": "Біржасушалы саңырауқұлақтарға"}, {"question": "Зең саңырауқұлақтарының денесін құрайтын жіпшелер қалай аталады?", "options": ["Гифалар", "Талшықтар", "Рибосомалар", "Нуклеоидтар"], "correctAnswerText": "Гифалар"}, {"question": "Гифалардың жиынтығы қалай аталады?", "options": ["Мицелий", "Капсид", "Колония", "Вирион"], "correctAnswerText": "Мицелий"}, {"question": "Ашытқылардың жиі кездесетін көбею жолы қандай?", "options": ["Бүршіктену", "Екіге бөліну ғана", "Тозаңдану", "Ұрықтану"], "correctAnswerText": "Бүршіктену"}, {"question": "Саңырауқұлақтардың жасуша қабырғасында кездесетін негізгі заттардың бірі қандай?", "options": ["Хитин", "Пептидогликан", "Гликоген ғана", "Целлюлоза ғана"], "correctAnswerText": "Хитин"}, {"question": "Қарапайымдылар қандай ағзаларға жатады?", "options": ["Біржасушалы эукариоттарға", "Прокариоттарға", "Көпжасушалы өсімдіктерге", "Бактерияларға"], "correctAnswerText": "Біржасушалы эукариоттарға"}, {"question": "Балдырлардың негізгі ерекшелігі қандай?", "options": ["Фотосинтез жүргізе алады", "Тек паразиттік тіршілік етеді", "Тек жануарларда көбейеді", "Тек спора арқылы тіршілік етеді"], "correctAnswerText": "Фотосинтез жүргізе алады"}, {"question": "Тағамдық микробиология нені зерттейді?", "options": ["Тағам өнімдеріндегі микроорганизмдерді және олардың әсерін", "Тек топырақ құрамын", "Тек өсімдіктердің құрылысын", "Тек минералдардың қасиетін"], "correctAnswerText": "Тағам өнімдеріндегі микроорганизмдерді және олардың әсерін"}, {"question": "Айран өндіруде қандай микроорганизмдер маңызды рөл атқарады?", "options": ["Сүт қышқылды бактериялар", "Патогенді вирустар", "Тек цианобактериялар", "Тек шіріткіш бактериялар"], "correctAnswerText": "Сүт қышқылды бактериялар"}, {"question": "Йогурт өндірісінде қолданылатын негізгі бактериялар қандай?", "options": ["Lactobacillus delbrueckii subsp. bulgaricus және Streptococcus thermophilus", "Escherichia coli және Salmonella enterica", "Vibrio cholerae және Shigella dysenteriae", "Mycobacterium tuberculosis және Yersinia pestis"], "correctAnswerText": "Lactobacillus delbrueckii subsp. bulgaricus және Streptococcus thermophilus"}, {"question": "Сүт қышқылды ашу кезінде сүт қанты қалай аталады?", "options": ["Лактоза", "Сахароза", "Фруктоза", "Крахмал"], "correctAnswerText": "Лактоза"}, {"question": "Нан өндірісінде қандай микроорганизм қолданылады?", "options": ["Saccharomyces cerevisiae ашытқысы", "Escherichia coli", "Vibrio cholerae", "Clostridium tetani"], "correctAnswerText": "Saccharomyces cerevisiae ашытқысы"}, {"question": "Нан қамырының көтерілуіне не себеп болады?", "options": ["Ашытқылар түзетін көмірқышқыл газы", "Тек оттегінің жиналуы", "Аммиактың түзілуі", "Судың қатуы"], "correctAnswerText": "Ашытқылар түзетін көмірқышқыл газы"}, {"question": "Сірке суын өндіруде қандай бактериялар қолданылады?", "options": ["Сірке қышқылды бактериялар", "Сүт қышқылды бактериялар ғана", "Патогенді кокктар", "Бактериофагтар"], "correctAnswerText": "Сірке қышқылды бактериялар"}, {"question": "Кефир өндірісінде қандай микроорганизмдер кездеседі?", "options": ["Сүт қышқылды бактериялар мен ашытқылар", "Тек вирустар", "Тек зең саңырауқұлақтары", "Тек цианобактериялар"], "correctAnswerText": "Сүт қышқылды бактериялар мен ашытқылар"}, {"question": "Пробиотиктер дегеніміз не?", "options": ["Ағзаға жеткілікті мөлшерде түскенде пайдалы әсер ететін тірі микроорганизмдер", "Тек химиялық консерванттар", "Вирустардың барлық түрлері", "Минералды тыңайтқыштар"], "correctAnswerText": "Ағзаға жеткілікті мөлшерде түскенде пайдалы әсер ететін тірі микроорганизмдер"}, {"question": "Пребиотиктер дегеніміз не?", "options": ["Пайдалы микроорганизмдердің өсуі мен белсенділігін қолдайтын заттар", "Патогенді вирустар", "Тек минералды тұздар", "Зиянды бактериялар"], "correctAnswerText": "Пайдалы микроорганизмдердің өсуі мен белсенділігін қолдайтын заттар"}];
+
+    const STORAGE_KEYS = {
+      QUESTIONS: 'zagafox_quiz150_questions_bank',
+      RESULTS: 'zagafox_quiz150_student_results',
+      SOUND: 'zagafox_quiz150_sound_enabled'
+    };
+
+    const ADMIN_PASSWORD = '2026';
+    const REQUIRED_COUNT = 150;
+
+    let state = {
+      soundEnabled: localStorage.getItem(STORAGE_KEYS.SOUND) !== 'false',
+      studentName: '',
+      studentGroup: 'Хт-25-5к1',
+      sessionQuestions: [],
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      answered: false,
+      hintUsedOnCurrent: false,
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+      },
+      playTone(freq, type = 'sine', duration = 0.18, delay = 0) {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.14, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration);
+      },
+      correct() {
+        this.playTone(523.25, 'triangle', 0.14, 0);
+        this.playTone(659.25, 'triangle', 0.22, 0.1);
+      },
+      wrong() {
+        this.playTone(240, 'sawtooth', 0.2, 0);
+        this.playTone(180, 'sawtooth', 0.28, 0.14);
+      },
+      hint() {
+        this.playTone(440, 'sine', 0.12, 0);
+        this.playTone(587.33, 'sine', 0.18, 0.09);
+      },
+      finish() {
+        this.playTone(523.25, 'triangle', 0.15, 0);
+        this.playTone(659.25, 'triangle', 0.15, 0.12);
+        this.playTone(783.99, 'triangle', 0.15, 0.24);
+        this.playTone(1046.5, 'triangle', 0.35, 0.36);
+      }
+    };
+
+    function ensureDefaultQuestionsLoaded() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (!Array.isArray(parsed) || parsed.length !== REQUIRED_COUNT) {
+          localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(DEFAULT_150_QUESTIONS));
+        }
+      } catch {
+        localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(DEFAULT_150_QUESTIONS));
+      }
+    }
+
+    function getQuestionsBank() {
+      ensureDefaultQuestionsLoaded();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+        const parsed = raw ? JSON.parse(raw) : DEFAULT_150_QUESTIONS;
+        return Array.isArray(parsed) ? parsed : DEFAULT_150_QUESTIONS;
+      } catch {
+        return DEFAULT_150_QUESTIONS;
+      }
+    }
+
+    function saveQuestionsBank(list) {
+      localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(list));
+    }
+
+    function getResults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.RESULTS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveResults(list) {
+      localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(list));
+    }
+
+    function formatTime(totalSec) {
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function switchView(viewId) {
+      ['view-login', 'view-quiz', 'view-results', 'view-admin'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function calculateGroupTotals() {
+      const results = getResults();
+      let g1 = 0;
+      let g2 = 0;
+      results.forEach(r => {
+        if (r.status === 'approved') {
+          if (r.group === 'Хт-25-5к1') g1 += Number(r.score) || 0;
+          if (r.group === 'Хт-25-5к2') g2 += Number(r.score) || 0;
+        }
+      });
+      return { g1, g2 };
+    }
+
+    function updateAllGroupScoreDisplays() {
+      const { g1, g2 } = calculateGroupTotals();
+      document.getElementById('login-score-g1').textContent = `${g1.toLocaleString()} ұпай`;
+      document.getElementById('login-score-g2').textContent = `${g2.toLocaleString()} ұпай`;
+      document.getElementById('res-group1-total').textContent = `${g1.toLocaleString()} ұпай`;
+      document.getElementById('res-group2-total').textContent = `${g2.toLocaleString()} ұпай`;
+      document.getElementById('admin-score-g1').textContent = `${g1.toLocaleString()} ұпай`;
+      document.getElementById('admin-score-g2').textContent = `${g2.toLocaleString()} ұпай`;
+    }
+
+    function updateBankStatusBanner() {
+      const bank = getQuestionsBank();
+      const banner = document.getElementById('bank-status-banner');
+      if (bank.length === REQUIRED_COUNT) {
+        banner.className = 'alert alert-success';
+        banner.innerHTML = `✅ Микробиология куизі дайын: <strong>${bank.length} / 150 сұрақ</strong> ішінде сақталған.`;
+      } else {
+        banner.className = 'alert alert-error';
+        banner.innerHTML = `⚠️ Тест қоры толық емес (${bank.length}/150). Админ панелінен <strong>дәл 150 сұрақ</strong> жүктеу қажет!`;
+      }
+    }
+
+    function parseQuestionsText(rawText) {
+      const normalized = rawText.replace(/\r\n/g, '\n').trim();
+      if (!normalized) return [];
+
+      const lines = normalized.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      const questions = [];
+      let currentQ = null;
+
+      const optionRegex = /^(?:[A-Ea-eА-Еа-е][\)\.]|[\+\-\*])\s*(.+)$/;
+      const questionStartRegex = /^(?:<question>\s*)?(\d+)[\.\)]\s*(.+)$/i;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        if (line.toLowerCase() === '<question>') {
+          if (currentQ && currentQ.options.length >= 2) {
+            questions.push(currentQ);
+          }
+          currentQ = { question: '', options: [] };
+          continue;
+        }
+
+        const qMatch = line.match(questionStartRegex);
+        const optMatch = line.match(optionRegex);
+
+        if (qMatch && (!currentQ || currentQ.options.length >= 2)) {
+          if (currentQ && currentQ.options.length >= 2) {
+            questions.push(currentQ);
+          }
+          currentQ = {
+            question: qMatch[2].trim(),
+            options: []
+          };
+        } else if (optMatch && currentQ) {
+          currentQ.options.push(optMatch[1].trim());
+        } else if (currentQ) {
+          if (currentQ.question === '') {
+            currentQ.question = line.replace(/^<question>\s*/i, '').trim();
+          } else if (currentQ.options.length === 0) {
+            currentQ.question += ' ' + line;
+          } else {
+            currentQ.options.push(line);
+          }
+        }
+      }
+
+      if (currentQ && currentQ.options.length >= 2) {
+        questions.push(currentQ);
+      }
+
+      return questions
+        .filter(q => q.question && q.options.length >= 2)
+        .map(q => ({
+          question: q.question,
+          options: q.options.slice(0, 5),
+          correctAnswerText: q.options[0]
+        }));
+    }
+
+    document.getElementById('student-login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('login-alert');
+      alertBox.classList.add('hidden');
+
+      const nameVal = document.getElementById('student-name').value.trim();
+      const groupVal = document.getElementById('student-group').value;
+      const bank = getQuestionsBank();
+
+      if (!nameVal) {
+        alertBox.textContent = '⚠️ Аты-жөніңізді міндетті түрде енгізіңіз!';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      if (bank.length !== REQUIRED_COUNT) {
+        alertBox.innerHTML = `⛔ Куиз басталмайды! Қазір базада <strong>${bank.length}</strong> сұрақ бар. Мұғалім (админ) панелінен <strong>дәл 150 сұрақ</strong> жүктеу қажет.`;
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      startQuiz(nameVal, groupVal, bank);
+    });
+
+    function startQuiz(name, group, bank) {
+      const shuffledQuestions = shuffleArray(bank).map(item => {
+        const shuffledOpts = shuffleArray(item.options);
+        const newCorrectIdx = shuffledOpts.indexOf(item.correctAnswerText);
+        return {
+          question: item.question,
+          options: shuffledOpts,
+          correctIndex: newCorrectIdx
+        };
+      });
+
+      state.studentName = name;
+      state.studentGroup = group;
+      state.sessionQuestions = shuffledQuestions;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.correctCount = 0;
+      state.answered = false;
+      state.hintUsedOnCurrent = false;
+      state.timerSeconds = 0;
+
+      document.getElementById('hud-name').textContent = name;
+      document.getElementById('hud-group').textContent = group;
+      document.getElementById('hud-avatar').textContent = name.charAt(0).toUpperCase();
+      updateSoundButtonUI();
+
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      document.getElementById('hud-timer').textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        document.getElementById('hud-timer').textContent = formatTime(state.timerSeconds);
+      }, 1000);
+
+      switchView('view-quiz');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const qObj = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+
+      state.answered = false;
+      state.hintUsedOnCurrent = false;
+
+      document.getElementById('hud-progress').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('q-number-badge').textContent = `Сұрақ #${state.currentIndex + 1}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(state.currentIndex / total) * 100}%`;
+
+      const hintBtn = document.getElementById('hint-btn');
+      hintBtn.disabled = qObj.options.length < 3;
+      hintBtn.textContent = '🔬 Ғылыми кеңес (-30 ұпай • 2 қатені жою)';
+
+      document.getElementById('question-text').textContent = qObj.question;
+      document.getElementById('feedback-text').textContent = 'Дұрыс жауап: +100 ұпай';
+      document.getElementById('feedback-text').style.color = 'var(--text-muted)';
+      document.getElementById('next-question-btn').classList.add('hidden');
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.dataset.index = idx;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx] || idx + 1}</span>
+          <span>${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener('click', () => handleOptionSelect(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function handleOptionSelect(selectedIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const qObj = state.sessionQuestions[state.currentIndex];
+      const buttons = document.querySelectorAll('#options-container .option-btn');
+      const feedback = document.getElementById('feedback-text');
+
+      document.getElementById('hint-btn').disabled = true;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.correctIndex) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      if (selectedIdx === qObj.correctIndex) {
+        state.score += 100;
+        state.correctCount++;
+        AudioEngine.correct();
+        feedback.textContent = '✅ Дұрыс жауап! +100 ұпай';
+        feedback.style.color = '#34d399';
+      } else {
+        AudioEngine.wrong();
+        feedback.textContent = '❌ Қате жауап! Дұрыс нұсқа жасыл түспен белгіленді.';
+        feedback.style.color = '#f87171';
+      }
+
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('quiz-progress-bar').style.width =
+        `${((state.currentIndex + 1) / state.sessionQuestions.length) * 100}%`;
+
+      const nextBtn = document.getElementById('next-question-btn');
+      nextBtn.textContent =
+        state.currentIndex === state.sessionQuestions.length - 1
+          ? '🏁 Нәтижені көру'
+          : 'Келесі сұрақ ➡️';
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('hint-btn').addEventListener('click', function () {
+      if (state.answered || state.hintUsedOnCurrent) return;
+
+      const qObj = state.sessionQuestions[state.currentIndex];
+      const wrongIndices = [];
+      qObj.options.forEach((_, idx) => {
+        if (idx !== qObj.correctIndex) wrongIndices.push(idx);
+      });
+
+      if (wrongIndices.length < 2) return;
+
+      state.hintUsedOnCurrent = true;
+      state.score -= 30;
+      document.getElementById('hud-score').textContent = state.score;
+      this.disabled = true;
+      this.textContent = '🔬 Ғылыми кеңес қолданылды (-30 ұпай)';
+      AudioEngine.hint();
+
+      const toHide = shuffleArray(wrongIndices).slice(0, 2);
+      const buttons = document.querySelectorAll('#options-container .option-btn');
+      toHide.forEach(idx => {
+        if (buttons[idx]) {
+          buttons[idx].classList.add('eliminated');
+          buttons[idx].disabled = true;
+        }
+      });
+    });
+
+    document.getElementById('next-question-btn').addEventListener('click', function () {
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('toggle-sound-btn');
+      btn.textContent = state.soundEnabled ? '🔊 Дыбыс' : '🔇 Дыбыссыз';
+    }
+
+    document.getElementById('toggle-sound-btn').addEventListener('click', function () {
+      state.soundEnabled = !state.soundEnabled;
+      localStorage.setItem(STORAGE_KEYS.SOUND, state.soundEnabled);
+      updateSoundButtonUI();
+    });
+
+    document.getElementById('quit-quiz-btn').addEventListener('click', function () {
+      if (confirm('Куизден шыққыңыз келе ме? Ағымдағы прогресс сақталмайды.')) {
+        clearInterval(state.timerInterval);
+        updateBankStatusBanner();
+        updateAllGroupScoreDisplays();
+        switchView('view-login');
+      }
+    });
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      AudioEngine.finish();
+
+      const total = state.sessionQuestions.length;
+      const percent = Math.round((state.correctCount / total) * 100);
+      const timeFormatted = formatTime(state.timerSeconds);
+
+      const newRecord = {
+        id: Date.now(),
+        name: state.studentName,
+        group: state.studentGroup,
+        correct: state.correctCount,
+        total: total,
+        score: state.score,
+        time: timeFormatted,
+        status: 'pending'
+      };
+
+      const allResults = getResults();
+      allResults.unshift(newRecord);
+      saveResults(allResults);
+
+      document.getElementById('res-student-title').textContent = `${state.studentName} (${state.studentGroup})`;
+      document.getElementById('res-score').textContent = `${state.score} ұпай`;
+      document.getElementById('res-correct').textContent = `${state.correctCount} / ${total}`;
+      document.getElementById('res-percent').textContent = `${percent}%`;
+      document.getElementById('res-time').textContent = timeFormatted;
+
+      updateAllGroupScoreDisplays();
+      renderLeaderboard();
+      switchView('view-results');
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-body');
+      const sorted = [...getResults()]
+        .filter(r => r.status !== 'rejected')
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Әзірге нәтижелер жоқ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.map((r, i) => {
+        const statusLabel = r.status === 'approved'
+          ? '<span class="status-tag status-approved">Расталған</span>'
+          : '<span class="status-tag status-pending">Күтуде</span>';
+        return `
+          <tr>
+            <td><strong>${i + 1}</strong></td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.group)}</td>
+            <td>${r.correct} / ${r.total}</td>
+            <td><strong style="color:#34d399;">${r.score}</strong></td>
+            <td>${statusLabel}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('back-home-btn').addEventListener('click', function () {
+      updateBankStatusBanner();
+      updateAllGroupScoreDisplays();
+      switchView('view-login');
+    });
+
+    const adminModal = document.getElementById('admin-modal');
+
+    document.getElementById('open-admin-modal-btn').addEventListener('click', () => {
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('modal-error').classList.add('hidden');
+      adminModal.classList.remove('hidden');
+      document.getElementById('admin-pass-input').focus();
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+    });
+
+    document.getElementById('admin-password-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pass-input').value.trim();
+      if (entered === ADMIN_PASSWORD) {
+        adminModal.classList.add('hidden');
+        openAdminPanel();
+      } else {
+        document.getElementById('modal-error').classList.remove('hidden');
+      }
+    });
+
+    function formatBankToText(bank) {
+      return bank.map((q, idx) => {
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const optsText = q.options.map((o, oIdx) => `${letters[oIdx] || oIdx + 1}) ${o}`).join('\n');
+        return `${idx + 1}. ${q.question}\n${optsText}`;
+      }).join('\n\n');
+    }
+
+    function openAdminPanel() {
+      const bank = getQuestionsBank();
+      const textarea = document.getElementById('questions-textarea');
+      textarea.value = formatBankToText(bank);
+      updateLiveParsedCount();
+      updateAllGroupScoreDisplays();
+      renderAdminResultsTable();
+      switchView('view-admin');
+    }
+
+    document.getElementById('admin-logout-btn').addEventListener('click', () => {
+      updateBankStatusBanner();
+      updateAllGroupScoreDisplays();
+      switchView('view-login');
+    });
+
+    const questionsTextarea = document.getElementById('questions-textarea');
+    function updateLiveParsedCount() {
+      const parsed = parseQuestionsText(questionsTextarea.value);
+      const indicator = document.getElementById('live-count-indicator');
+      indicator.textContent = `Анықталған сұрақ саны: ${parsed.length} / 150`;
+      indicator.style.color = parsed.length === REQUIRED_COUNT ? '#34d399' : '#fbbf24';
+    }
+    questionsTextarea.addEventListener('input', updateLiveParsedCount);
+
+    document.getElementById('txt-file-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        questionsTextarea.value = evt.target.result;
+        updateLiveParsedCount();
+        showAdminMessage('info', `📄 «${file.name}» файлы жүктелді. Тексеріп, сақтау батырмасын басыңыз.`);
+      };
+      reader.readAsText(file, 'UTF-8');
+      this.value = '';
+    });
+
+    document.getElementById('restore-default-150-btn').addEventListener('click', function () {
+      saveQuestionsBank(DEFAULT_150_QUESTIONS);
+      questionsTextarea.value = formatBankToText(DEFAULT_150_QUESTIONS);
+      updateLiveParsedCount();
+      showAdminMessage('success', '♻️ Кіріктірілген 150 микробиология сұрағы қайта жүктелді және бекітілді.');
+    });
+
+    document.getElementById('fill-sample-btn').addEventListener('click', function () {
+      const sampleBlocks = [];
+      const baseTopics = [
+        { q: 'Су молекуласының химиялық формуласы қандай?', opts: ['H2O', 'CO2', 'H2SO4', 'NaOH'] },
+        { q: 'Сүт қышқылды бактериялар туысы қалай аталады?', opts: ['Lactobacillus', 'Escherichia', 'Staphylococcus', 'Clostridium'] },
+        { q: 'Фотосинтез процесі өсімдіктің қай органоидында жүреді?', opts: ['Хлоропласт', 'Митохондрия', 'Рибосома', 'Лизосома'] },
+        { q: 'Менделеевтің периодтық жүйесінде оттегінің реттік нөмірі нешеге тең?', opts: ['8', '6', '12', '16'] },
+        { q: 'ДНҚ молекуласының қос шиыршықты құрылымын кімдер ашты?', opts: ['Уотсон және Крик', 'Пастер және Кох', 'Мендель және Морган', 'Дарвин және Уоллес'] }
+      ];
+
+      for (let i = 1; i <= 150; i++) {
+        const template = baseTopics[(i - 1) % baseTopics.length];
+        sampleBlocks.push(
+          `${i}. [Үлгі сұрақ №${i}] ${template.q}\n` +
+          `A) ${template.opts[0]}\n` +
+          `B) ${template.opts[1]}\n` +
+          `C) ${template.opts[2]}\n` +
+          `D) ${template.opts[3]}`
+        );
+      }
+
+      questionsTextarea.value = sampleBlocks.join('\n\n');
+      updateLiveParsedCount();
+      showAdminMessage('info', '✨ 150 үлгі сұрақ мәтін өрісіне толтырылды.');
+    });
+
+    document.getElementById('save-questions-btn').addEventListener('click', function () {
+      const parsed = parseQuestionsText(questionsTextarea.value);
+
+      if (parsed.length !== REQUIRED_COUNT) {
+        showAdminMessage(
+          'error',
+          `⛔ ҚАТЕ! Жүйе тек ДӘЛ 150 сұрақ қабылдайды. Қазір анықталған сұрақ саны: ${parsed.length}. Артық не кем сұрақтарды түзетіңіз.`
+        );
+        return;
+      }
+
+      saveQuestionsBank(parsed);
+      showAdminMessage(
+        'success',
+        '✅ СӘТТІ САҚТАЛДЫ! Дәл 150 сұрақ бекітілді (әр сұрақтың 1-нұсқасы дұрыс жауап ретінде орнатылды).'
+      );
+    });
+
+    function showAdminMessage(type, htmlText) {
+      const box = document.getElementById('admin-msg');
+      box.className = `alert alert-${type}`;
+      box.innerHTML = htmlText;
+      box.classList.remove('hidden');
+    }
+
+    function renderAdminResultsTable() {
+      const tbody = document.getElementById('admin-results-body');
+      const results = getResults();
+
+      if (results.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">Оқушылар әлі тест тапсырмаған.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = results.map(r => {
+        let statusBadge = '<span class="status-tag status-pending">⏳ Күтуде</span>';
+        if (r.status === 'approved') statusBadge = '<span class="status-tag status-approved">✅ Расталған</span>';
+        if (r.status === 'rejected') statusBadge = '<span class="status-tag status-rejected">❌ Бас тартылды</span>';
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.group)}</td>
+            <td>${r.correct} / ${r.total}</td>
+            <td><strong style="color:#38bdf8;">${r.score}</strong></td>
+            <td>${escapeHtml(r.time)}</td>
+            <td>${statusBadge}</td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-success btn-sm" onclick="moderateResult(${r.id}, 'approved')">Растау</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="moderateResult(${r.id}, 'rejected')">Бас тарту</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteResult(${r.id})">Өшіру</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.moderateResult = function (id, newStatus) {
+      const results = getResults().map(r => (r.id === id ? { ...r, status: newStatus } : r));
+      saveResults(results);
+      updateAllGroupScoreDisplays();
+      renderAdminResultsTable();
+    };
+
+    window.deleteResult = function (id) {
+      if (!confirm('Бұл оқушының нәтижесін өшіргіңіз келе ме?')) return;
+      const results = getResults().filter(r => r.id !== id);
+      saveResults(results);
+      updateAllGroupScoreDisplays();
+      renderAdminResultsTable();
+    };
+
+    document.getElementById('clear-results-btn').addEventListener('click', function () {
+      if (confirm('Барлық оқушылардың нәтижелерін біржола өшіргіңіз келе ме?')) {
+        localStorage.removeItem(STORAGE_KEYS.RESULTS);
+        updateAllGroupScoreDisplays();
+        renderAdminResultsTable();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureDefaultQuestionsLoaded();
+      updateBankStatusBanner();
+      updateAllGroupScoreDisplays();
+    });
+  </script>
+</body>
+</html>
